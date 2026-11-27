@@ -2,7 +2,23 @@
 
 > Добросовестно преобразует инструкции к препаратам в 12 модулей по разделам NMPA и проверяемый JSON, с выводом Markdown / HTML / карточка / версия для пациента / сравнение. Все результаты требуют проверки фармацевтом.
 
-![ badges ](assets/badges/badges_header.svg)
+[![STRUCTURE](assets/badges/badge_structure.svg)](README.md)
+[![NMPA](assets/badges/badge_nmpa.svg)](README.md#功能)
+[![SPL](assets/badges/badge_spl.svg)](references/json_schema.md)
+[![JSON](assets/badges/badge_json.svg)](references/structured_drug_label.schema.json)
+[![VALIDATION](assets/badges/badge_validation.svg)](scripts/validate_label.py)
+[![QA](assets/badges/badge_qa.svg)](README.md#合规与免责)
+[![OFFLINE](assets/badges/badge_offline.svg)](README.md)
+[![OCR](assets/badges/badge_ocr.svg)](README.md)
+[![MARKDOWN](assets/badges/badge_markdown.svg)](scripts/render.py)
+[![HTML](assets/badges/badge_html.svg)](assets/label_html_template.html)
+[![PATIENT](assets/badges/badge_patient.svg)](assets/patient_version_template.md)
+[![CARD](assets/badges/badge_card.svg)](scripts/render.py)
+[![COMPARE](assets/badges/badge_compare.svg)](scripts/compare.py)
+[![COMPLIANCE](assets/badges/badge_compliance.svg)](README.md#合规与免责)
+[![PYTHON](assets/badges/badge_python.svg)](scripts/)
+[![LICENSE](assets/badges/badge_license.svg)](LICENSE)
+[![MIT](assets/badges/badge_mit.svg)](LICENSE)
 
 **Язык / Language:** [中文](README.md) · [English](README_EN.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Français](README_FR.md) · [Русский](README_RU.md)
 
@@ -10,7 +26,7 @@
 
 ## Теги
 
-![ tags ](assets/badges/tags_ru.svg)
+`Инструкция к препарату` `12 модулей` `Разделы NMPA` `FDA SPL` `JSON Schema` `Происхождение полей` `Проверка по оригиналу` `Краткая версия` `Полная версия` `Версия для пациента` `Для пожилых` `Карточка` `Сравнение препаратов` `Проверка фармацевтом` `Соответствие` `Офлайн` `Стандартная библиотека Python` `Навык WorkBuddy`
 
 ---
 

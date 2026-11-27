@@ -2,7 +2,23 @@
 
 > 의약품 설명서를 NMPA 장에 맞춘 12모듈 문서와 검증 가능한 JSON으로 정리하며 Markdown / HTML / 요약 카드 / 환자용 / 비교표를 출력합니다. 모든 결과는 약사 검토가 필요합니다.
 
-![ badges ](assets/badges/badges_header.svg)
+[![STRUCTURE](assets/badges/badge_structure.svg)](README.md)
+[![NMPA](assets/badges/badge_nmpa.svg)](README.md#功能)
+[![SPL](assets/badges/badge_spl.svg)](references/json_schema.md)
+[![JSON](assets/badges/badge_json.svg)](references/structured_drug_label.schema.json)
+[![VALIDATION](assets/badges/badge_validation.svg)](scripts/validate_label.py)
+[![QA](assets/badges/badge_qa.svg)](README.md#合规与免责)
+[![OFFLINE](assets/badges/badge_offline.svg)](README.md)
+[![OCR](assets/badges/badge_ocr.svg)](README.md)
+[![MARKDOWN](assets/badges/badge_markdown.svg)](scripts/render.py)
+[![HTML](assets/badges/badge_html.svg)](assets/label_html_template.html)
+[![PATIENT](assets/badges/badge_patient.svg)](assets/patient_version_template.md)
+[![CARD](assets/badges/badge_card.svg)](scripts/render.py)
+[![COMPARE](assets/badges/badge_compare.svg)](scripts/compare.py)
+[![COMPLIANCE](assets/badges/badge_compliance.svg)](README.md#合规与免责)
+[![PYTHON](assets/badges/badge_python.svg)](scripts/)
+[![LICENSE](assets/badges/badge_license.svg)](LICENSE)
+[![MIT](assets/badges/badge_mit.svg)](LICENSE)
 
 **언어 / Language:** [中文](README.md) · [English](README_EN.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Français](README_FR.md) · [Русский](README_RU.md)
 
@@ -10,7 +26,7 @@
 
 ## 태그
 
-![ tags ](assets/badges/tags_ko.svg)
+`의약품 설명서` `12모듈` `NMPA 장` `FDA SPL` `JSON Schema` `필드 출처` `원문 대조` `요점판` `전문판` `환자용` `고령자 친화` `요약 카드` `다약 비교` `약사 검토` `컴플라이언스` `오프라인` `Python 표준 라이브러리` `WorkBuddy 스킬`
 
 ---
 
