@@ -54,10 +54,12 @@ Cette compétence normalise le processus : squelette de 12 modules et champs JSO
 
 ## Fonctionnalités
 
-- **Squelette 12 modules** : correspondance un à un avec les chapitres NMPA, dont avertissement, essais cliniques, abus et dépendance, dates d'approbation/révision ; prend en charge les sections de MTC.
-- **JSON Schema validable (draft-07)** : 12 modules obligatoires ; champs absents marqués `未提及` / `不适用` ; « 尚不明确 » de la source conservé tel quel ; tout contenu non original doit avoir une provenance.
-- **Quatre annotations** : `未提及` / `不适用` / `【联网补充】` / `【监管差异】`, reliées aux références numérotées en fin de document.
-- **Script de validation** : structure plus contrôles sémantiques — identifiants de référence, cohérence des annotations, vérification mot pour mot et des nombres, alerte « 尚不明确 » pour la MTC.
+- **Squelette 12 modules** : correspondance un à un avec les chapitres NMPA, dont avertissement, essais cliniques, abus et dépendance, dates d'approbation/révision ; prend en charge la section MTC 【功能主治】 (indication principale).
+- **JSON Schema validable (draft-07)** : 12 modules obligatoires ; champs absents marqués `未提及` (non mentionné) / `不适用` (non applicable) ; `尚不明确` (pas clair) de la source conservé tel quel ; tout contenu non original doit avoir une provenance.
+- **Quatre annotations** : `未提及` (non mentionné) / `不适用` (non applicable) / `【联网补充】` (complément en ligne) / `【监管差异】` (écart réglementaire), reliées aux références numérotées en fin de document. Les traductions entre parenthèses sont explicatives : le JSON doit contenir les valeurs littérales chinoises telles quelles.
+
+> Note : `未提及` / `不适用` / `尚不明确` / `【联网补充】` / `【监管差异】` sont les **valeurs littérales chinoises** requises dans le JSON. Les traductions ne figurent qu'à titre explicatif ; ne les substituez pas aux littéraux, sinon la validation échouera.
+- **Script de validation** : structure plus contrôles sémantiques — identifiants de référence, cohérence des annotations, vérification mot pour mot et des nombres, alerte `尚不明确` (pas clair) pour la MTC.
 - **Rendu** : Markdown, HTML (sommaire, impression A4, grand caractère), fiche rapide mono-médicament, comparaison multi-médicaments.
 - **Modèle version patient** : template simplifié adapté aux seniors, avec garde-fous de conformité.
 - **Exemple fictif** : parcours complet source → JSON → rendu.

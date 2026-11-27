@@ -54,13 +54,15 @@ This skill standardizes the process: a unified 12-module skeleton and JSON field
 
 ## Features
 
-- **12-module skeleton**: mapped one-to-one to NMPA chapters, including boxed warning, clinical trials, drug abuse and dependence, approval/revision dates; supports TCM sections.
-- **Validatable JSON Schema (draft-07)**: all 12 modules required; missing fields use `Not Mentioned` / `Not Applicable`; original "unclear" kept verbatim; non-original content requires provenance.
-- **Four annotation tags**: `Not Mentioned` / `Not Applicable` / `Web Supplement` / `Regulatory Difference`, linked to numbered references.
-- **Validation script**: structure plus semantic QA — reference IDs, annotation consistency, verbatim/number checks against the source, TCM "unclear" prompts.
+- **12-module skeleton**: mapped one-to-one to NMPA chapters, including boxed warning, clinical trials, drug abuse and dependence, approval/revision dates; supports the TCM section 【功能主治】 (main indications).
+- **Validatable JSON Schema (draft-07)**: all 12 modules required; missing fields use `未提及` (not mentioned) / `不适用` (not applicable); original `尚不明确` (unclear) kept verbatim; non-original content requires provenance.
+- **Four annotation tags**: `未提及` (not mentioned) / `不适用` (not applicable) / `【联网补充】` (web supplement) / `【监管差异】` (regulatory difference), linked to numbered references.
+- **Validation script**: structure plus semantic QA — reference IDs, annotation consistency, verbatim/number checks against the source, TCM `尚不明确` (unclear) prompts.
 - **Renderers**: Markdown, HTML (TOC, A4 print, large print), single-drug quick card, multi-drug comparison table.
 - **Patient-version template**: age-friendly plain-language template with compliance guardrails.
 - **Fictional example**: complete source → JSON → rendered output walkthrough.
+
+> Note: `未提及` / `不适用` / `尚不明确` / `【联网补充】` / `【监管差异】` are the **literal Chinese values** required in JSON. Translations are annotations only; do not replace the literals, or validation will fail.
 
 ---
 
