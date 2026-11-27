@@ -2,7 +2,7 @@
 
 > 薬品説明書を NMPA 章に対応する12モジュール構造文書と検証可能な JSON に整理し、Markdown / HTML / 早見表 / 患者版 / 比較表を出力します。すべて薬剤師のレビューが必要です。
 
-![STRUCTURE](https://img.shields.io/badge/STRUCTURE-555555?style=flat-square) ![NMPA](https://img.shields.io/badge/NMPA-1f6feb?style=flat-square) ![SPL](https://img.shields.io/badge/SPL-2da44e?style=flat-square) ![JSON](https://img.shields.io/badge/JSON-8250df?style=flat-square) ![VALIDATION](https://img.shields.io/badge/VALIDATION-d73a49?style=flat-square) ![QA](https://img.shields.io/badge/QA-f66a0a?style=flat-square) ![OFFLINE](https://img.shields.io/badge/OFFLINE-2da44e?style=flat-square) ![OCR](https://img.shields.io/badge/OCR-0f9b8e?style=flat-square) ![MARKDOWN](https://img.shields.io/badge/MARKDOWN-0f9b8e?style=flat-square) ![HTML](https://img.shields.io/badge/HTML-1f6feb?style=flat-square) ![PATIENT](https://img.shields.io/badge/PATIENT-dfb317?style=flat-square) ![CARD](https://img.shields.io/badge/CARD-2da44e?style=flat-square) ![COMPARE](https://img.shields.io/badge/COMPARE-8250df?style=flat-square) ![COMPLIANCE](https://img.shields.io/badge/COMPLIANCE-d73a49?style=flat-square) ![PYTHON](https://img.shields.io/badge/PYTHON-1f6feb?style=flat-square) ![LICENSE](https://img.shields.io/badge/LICENSE-555555?style=flat-square) ![MIT](https://img.shields.io/badge/MIT-1f6feb?style=flat-square)
+![ badges ](assets/badges/badges_header.svg)
 
 **言語 / Language:** [中文](README.md) · [English](README_EN.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Français](README_FR.md) · [Русский](README_RU.md)
 
@@ -10,7 +10,7 @@
 
 ## タグ
 
-![薬品説明書](https://img.shields.io/badge/%E8%96%AC%E5%93%81%E8%AA%AC%E6%98%8E%E6%9B%B8-lightgrey?style=flat-square) ![12モジュール](https://img.shields.io/badge/12%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB-lightgrey?style=flat-square) ![NMPA章](https://img.shields.io/badge/NMPA%E7%AB%A0-lightgrey?style=flat-square) ![FDA SPL](https://img.shields.io/badge/FDA%20SPL-lightgrey?style=flat-square) ![JSON Schema](https://img.shields.io/badge/JSON%20Schema-lightgrey?style=flat-square) ![項目単位出所](https://img.shields.io/badge/%E9%A0%85%E7%9B%AE%E5%8D%98%E4%BD%8D%E5%87%BA%E6%89%80-lightgrey?style=flat-square) ![原文照合](https://img.shields.io/badge/%E5%8E%9F%E6%96%87%E7%85%A7%E5%90%88-lightgrey?style=flat-square) ![要点版](https://img.shields.io/badge/%E8%A6%81%E7%82%B9%E7%89%88-lightgrey?style=flat-square) ![完全版](https://img.shields.io/badge/%E5%AE%8C%E5%85%A8%E7%89%88-lightgrey?style=flat-square) ![患者版](https://img.shields.io/badge/%E6%82%A3%E8%80%85%E7%89%88-lightgrey?style=flat-square) ![高齢者向け](https://img.shields.io/badge/%E9%AB%98%E9%BD%A2%E8%80%85%E5%90%91%E3%81%91-lightgrey?style=flat-square) ![早見表](https://img.shields.io/badge/%E6%97%A9%E8%A6%8B%E8%A1%A8-lightgrey?style=flat-square) ![複数薬比較](https://img.shields.io/badge/%E8%A4%87%E6%95%B0%E8%96%AC%E6%AF%94%E8%BC%83-lightgrey?style=flat-square) ![薬剤師レビュー](https://img.shields.io/badge/%E8%96%AC%E5%89%A4%E5%B8%AB%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC-lightgrey?style=flat-square) ![コンプライアンス](https://img.shields.io/badge/%E3%82%B3%E3%83%B3%E3%83%97%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%82%B9-lightgrey?style=flat-square) ![オフライン](https://img.shields.io/badge/%E3%82%AA%E3%83%95%E3%83%A9%E3%82%A4%E3%83%B3-lightgrey?style=flat-square) ![Python標準ライブラリ](https://img.shields.io/badge/Python%E6%A8%99%E6%BA%96%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA-lightgrey?style=flat-square) ![WorkBuddyスキル](https://img.shields.io/badge/WorkBuddy%E3%82%B9%E3%82%AD%E3%83%AB-lightgrey?style=flat-square)
+![ tags ](assets/badges/tags_ja.svg)
 
 ---
 
@@ -65,6 +65,7 @@ drug-label-structurizer/
 ├── assets/
 │   ├── label_html_template.html
 │   ├── patient_version_template.md
+│   └── badges/                               # README local SVG badges
 │   └── skill_icon_512.png
 └── examples/                   # 架空サンプル
 ```

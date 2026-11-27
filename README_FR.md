@@ -2,7 +2,7 @@
 
 > Structure fidèlement les notices en 12 modules alignés sur les chapitres NMPA et un JSON validable, avec sorties Markdown / HTML / fiche / patient / comparaison. Toute sortie doit être relue par un pharmacien.
 
-![STRUCTURE](https://img.shields.io/badge/STRUCTURE-555555?style=flat-square) ![NMPA](https://img.shields.io/badge/NMPA-1f6feb?style=flat-square) ![SPL](https://img.shields.io/badge/SPL-2da44e?style=flat-square) ![JSON](https://img.shields.io/badge/JSON-8250df?style=flat-square) ![VALIDATION](https://img.shields.io/badge/VALIDATION-d73a49?style=flat-square) ![QA](https://img.shields.io/badge/QA-f66a0a?style=flat-square) ![OFFLINE](https://img.shields.io/badge/OFFLINE-2da44e?style=flat-square) ![OCR](https://img.shields.io/badge/OCR-0f9b8e?style=flat-square) ![MARKDOWN](https://img.shields.io/badge/MARKDOWN-0f9b8e?style=flat-square) ![HTML](https://img.shields.io/badge/HTML-1f6feb?style=flat-square) ![PATIENT](https://img.shields.io/badge/PATIENT-dfb317?style=flat-square) ![CARD](https://img.shields.io/badge/CARD-2da44e?style=flat-square) ![COMPARE](https://img.shields.io/badge/COMPARE-8250df?style=flat-square) ![COMPLIANCE](https://img.shields.io/badge/COMPLIANCE-d73a49?style=flat-square) ![PYTHON](https://img.shields.io/badge/PYTHON-1f6feb?style=flat-square) ![LICENSE](https://img.shields.io/badge/LICENSE-555555?style=flat-square) ![MIT](https://img.shields.io/badge/MIT-1f6feb?style=flat-square)
+![ badges ](assets/badges/badges_header.svg)
 
 **Langue / Language:** [中文](README.md) · [English](README_EN.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Français](README_FR.md) · [Русский](README_RU.md)
 
@@ -10,7 +10,7 @@
 
 ## Étiquettes
 
-![Notice médicament](https://img.shields.io/badge/Notice%20m%C3%A9dicament-lightgrey?style=flat-square) ![12 modules](https://img.shields.io/badge/12%20modules-lightgrey?style=flat-square) ![Chapitres NMPA](https://img.shields.io/badge/Chapitres%20NMPA-lightgrey?style=flat-square) ![FDA SPL](https://img.shields.io/badge/FDA%20SPL-lightgrey?style=flat-square) ![JSON Schema](https://img.shields.io/badge/JSON%20Schema-lightgrey?style=flat-square) ![Provenance par champ](https://img.shields.io/badge/Provenance%20par%20champ-lightgrey?style=flat-square) ![Validation mot pour mot](https://img.shields.io/badge/Validation%20mot%20pour%20mot-lightgrey?style=flat-square) ![Version points clés](https://img.shields.io/badge/Version%20points%20cl%C3%A9s-lightgrey?style=flat-square) ![Version complète](https://img.shields.io/badge/Version%20compl%C3%A8te-lightgrey?style=flat-square) ![Version patient](https://img.shields.io/badge/Version%20patient-lightgrey?style=flat-square) ![Adaptée aux seniors](https://img.shields.io/badge/Adapt%C3%A9e%20aux%20seniors-lightgrey?style=flat-square) ![Fiche rapide](https://img.shields.io/badge/Fiche%20rapide-lightgrey?style=flat-square) ![Comparaison multi-médicaments](https://img.shields.io/badge/Comparaison%20multi-m%C3%A9dicaments-lightgrey?style=flat-square) ![Relecture pharmacien](https://img.shields.io/badge/Relecture%20pharmacien-lightgrey?style=flat-square) ![Conformité](https://img.shields.io/badge/Conformit%C3%A9-lightgrey?style=flat-square) ![Hors ligne](https://img.shields.io/badge/Hors%20ligne-lightgrey?style=flat-square) ![Stdlib Python](https://img.shields.io/badge/Stdlib%20Python-lightgrey?style=flat-square) ![Compétence WorkBuddy](https://img.shields.io/badge/Comp%C3%A9tence%20WorkBuddy-lightgrey?style=flat-square)
+![ tags ](assets/badges/tags_fr.svg)
 
 ---
 
@@ -65,6 +65,7 @@ drug-label-structurizer/
 ├── assets/
 │   ├── label_html_template.html
 │   ├── patient_version_template.md
+│   └── badges/                               # README local SVG badges
 │   └── skill_icon_512.png
 └── examples/                   # exemple fictif
 ```

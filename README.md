@@ -2,7 +2,7 @@
 
 > 把药品说明书忠实整理为对齐 NMPA 章节的 12 模块结构化文档和可校验 JSON，输出 Markdown / HTML / 速查卡 / 患者版 / 对比表。所有产出须经药师复核。
 
-![STRUCTURE](https://img.shields.io/badge/STRUCTURE-555555?style=flat-square) ![NMPA](https://img.shields.io/badge/NMPA-1f6feb?style=flat-square) ![SPL](https://img.shields.io/badge/SPL-2da44e?style=flat-square) ![JSON](https://img.shields.io/badge/JSON-8250df?style=flat-square) ![VALIDATION](https://img.shields.io/badge/VALIDATION-d73a49?style=flat-square) ![QA](https://img.shields.io/badge/QA-f66a0a?style=flat-square) ![OFFLINE](https://img.shields.io/badge/OFFLINE-2da44e?style=flat-square) ![OCR](https://img.shields.io/badge/OCR-0f9b8e?style=flat-square) ![MARKDOWN](https://img.shields.io/badge/MARKDOWN-0f9b8e?style=flat-square) ![HTML](https://img.shields.io/badge/HTML-1f6feb?style=flat-square) ![PATIENT](https://img.shields.io/badge/PATIENT-dfb317?style=flat-square) ![CARD](https://img.shields.io/badge/CARD-2da44e?style=flat-square) ![COMPARE](https://img.shields.io/badge/COMPARE-8250df?style=flat-square) ![COMPLIANCE](https://img.shields.io/badge/COMPLIANCE-d73a49?style=flat-square) ![PYTHON](https://img.shields.io/badge/PYTHON-1f6feb?style=flat-square) ![LICENSE](https://img.shields.io/badge/LICENSE-555555?style=flat-square) ![MIT](https://img.shields.io/badge/MIT-1f6feb?style=flat-square)
+![ badges ](assets/badges/badges_header.svg)
 
 **语言 / Language:** [中文](README.md) · [English](README_EN.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Français](README_FR.md) · [Русский](README_RU.md)
 
@@ -10,7 +10,7 @@
 
 ## 标签
 
-![药品说明书](https://img.shields.io/badge/%E8%8D%AF%E5%93%81%E8%AF%B4%E6%98%8E%E4%B9%A6-lightgrey?style=flat-square) ![12模块骨架](https://img.shields.io/badge/12%E6%A8%A1%E5%9D%97%E9%AA%A8%E6%9E%B6-lightgrey?style=flat-square) ![NMPA章节](https://img.shields.io/badge/NMPA%E7%AB%A0%E8%8A%82-lightgrey?style=flat-square) ![FDA SPL兼容](https://img.shields.io/badge/FDA%20SPL%E5%85%BC%E5%AE%B9-lightgrey?style=flat-square) ![JSON Schema](https://img.shields.io/badge/JSON%20Schema-lightgrey?style=flat-square) ![字段级出处](https://img.shields.io/badge/%E5%AD%97%E6%AE%B5%E7%BA%A7%E5%87%BA%E5%A4%84-lightgrey?style=flat-square) ![原文逐字校验](https://img.shields.io/badge/%E5%8E%9F%E6%96%87%E9%80%90%E5%AD%97%E6%A0%A1%E9%AA%8C-lightgrey?style=flat-square) ![要点版](https://img.shields.io/badge/%E8%A6%81%E7%82%B9%E7%89%88-lightgrey?style=flat-square) ![完整版](https://img.shields.io/badge/%E5%AE%8C%E6%95%B4%E7%89%88-lightgrey?style=flat-square) ![患者版](https://img.shields.io/badge/%E6%82%A3%E8%80%85%E7%89%88-lightgrey?style=flat-square) ![适老化](https://img.shields.io/badge/%E9%80%82%E8%80%81%E5%8C%96-lightgrey?style=flat-square) ![速查卡](https://img.shields.io/badge/%E9%80%9F%E6%9F%A5%E5%8D%A1-lightgrey?style=flat-square) ![多药对比](https://img.shields.io/badge/%E5%A4%9A%E8%8D%AF%E5%AF%B9%E6%AF%94-lightgrey?style=flat-square) ![药师复核](https://img.shields.io/badge/%E8%8D%AF%E5%B8%88%E5%A4%8D%E6%A0%B8-lightgrey?style=flat-square) ![合规免责](https://img.shields.io/badge/%E5%90%88%E8%A7%84%E5%85%8D%E8%B4%A3-lightgrey?style=flat-square) ![离线可用](https://img.shields.io/badge/%E7%A6%BB%E7%BA%BF%E5%8F%AF%E7%94%A8-lightgrey?style=flat-square) ![Python标准库](https://img.shields.io/badge/Python%E6%A0%87%E5%87%86%E5%BA%93-lightgrey?style=flat-square) ![WorkBuddy技能](https://img.shields.io/badge/WorkBuddy%E6%8A%80%E8%83%BD-lightgrey?style=flat-square)
+![ tags ](assets/badges/tags_zh.svg)
 
 ---
 
@@ -67,6 +67,7 @@ drug-label-structurizer/
 ├── assets/
 │   ├── label_html_template.html              # HTML 母版
 │   ├── patient_version_template.md           # 患者版模板
+│   └── badges/                               # README local SVG badges
 │   └── skill_icon_512.png                    # 技能图标
 └── examples/                                 # 虚构示例
 ```

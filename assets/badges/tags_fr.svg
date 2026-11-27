@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="82" viewBox="0 0 920 82" role="img">
+<g font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="11">
+<rect x="0.0" y="4" width="122.5" height="20" rx="2" fill="#eaeef2"/>
+<text x="7.0" y="19" fill="#24292f">Notice médicament</text>
+<rect x="128.5" y="4" width="77.8" height="20" rx="2" fill="#eaeef2"/>
+<text x="135.5" y="19" fill="#24292f">12 modules</text>
+<rect x="212.3" y="4" width="103.3" height="20" rx="2" fill="#eaeef2"/>
+<text x="219.3" y="19" fill="#24292f">Chapitres NMPA</text>
+<rect x="321.6" y="4" width="58.7" height="20" rx="2" fill="#eaeef2"/>
+<text x="328.6" y="19" fill="#24292f">FDA SPL</text>
+<rect x="386.2" y="4" width="84.2" height="20" rx="2" fill="#eaeef2"/>
+<text x="393.2" y="19" fill="#24292f">JSON Schema</text>
+<rect x="476.4" y="4" width="141.6" height="20" rx="2" fill="#eaeef2"/>
+<text x="483.4" y="19" fill="#24292f">Provenance par champ</text>
+<rect x="624.0" y="4" width="160.7" height="20" rx="2" fill="#eaeef2"/>
+<text x="631.0" y="19" fill="#24292f">Validation mot pour mot</text>
+<rect x="0.0" y="30" width="135.2" height="20" rx="2" fill="#eaeef2"/>
+<text x="7.0" y="45" fill="#24292f">Version points clés</text>
+<rect x="141.2" y="30" width="116.1" height="20" rx="2" fill="#eaeef2"/>
+<text x="148.2" y="45" fill="#24292f">Version complète</text>
+<rect x="263.3" y="30" width="109.7" height="20" rx="2" fill="#eaeef2"/>
+<text x="270.3" y="45" fill="#24292f">Version patient</text>
+<rect x="379.0" y="30" width="135.2" height="20" rx="2" fill="#eaeef2"/>
+<text x="386.0" y="45" fill="#24292f">Adaptée aux seniors</text>
+<rect x="520.2" y="30" width="90.6" height="20" rx="2" fill="#eaeef2"/>
+<text x="527.2" y="45" fill="#24292f">Fiche rapide</text>
+<rect x="616.8" y="30" width="199.0" height="20" rx="2" fill="#eaeef2"/>
+<text x="623.8" y="45" fill="#24292f">Comparaison multi-médicaments</text>
+<rect x="0.0" y="56" width="141.6" height="20" rx="2" fill="#eaeef2"/>
+<text x="7.0" y="71" fill="#24292f">Relecture pharmacien</text>
+<rect x="147.6" y="56" width="77.8" height="20" rx="2" fill="#eaeef2"/>
+<text x="154.6" y="71" fill="#24292f">Conformité</text>
+<rect x="231.4" y="56" width="77.8" height="20" rx="2" fill="#eaeef2"/>
+<text x="238.4" y="71" fill="#24292f">Hors ligne</text>
+<rect x="315.2" y="56" width="96.9" height="20" rx="2" fill="#eaeef2"/>
+<text x="322.2" y="71" fill="#24292f">Stdlib Python</text>
+<rect x="418.1" y="56" width="141.6" height="20" rx="2" fill="#eaeef2"/>
+<text x="425.1" y="71" fill="#24292f">Compétence WorkBuddy</text>
+</g></svg>

@@ -2,7 +2,7 @@
 
 > Добросовестно преобразует инструкции к препаратам в 12 модулей по разделам NMPA и проверяемый JSON, с выводом Markdown / HTML / карточка / версия для пациента / сравнение. Все результаты требуют проверки фармацевтом.
 
-![STRUCTURE](https://img.shields.io/badge/STRUCTURE-555555?style=flat-square) ![NMPA](https://img.shields.io/badge/NMPA-1f6feb?style=flat-square) ![SPL](https://img.shields.io/badge/SPL-2da44e?style=flat-square) ![JSON](https://img.shields.io/badge/JSON-8250df?style=flat-square) ![VALIDATION](https://img.shields.io/badge/VALIDATION-d73a49?style=flat-square) ![QA](https://img.shields.io/badge/QA-f66a0a?style=flat-square) ![OFFLINE](https://img.shields.io/badge/OFFLINE-2da44e?style=flat-square) ![OCR](https://img.shields.io/badge/OCR-0f9b8e?style=flat-square) ![MARKDOWN](https://img.shields.io/badge/MARKDOWN-0f9b8e?style=flat-square) ![HTML](https://img.shields.io/badge/HTML-1f6feb?style=flat-square) ![PATIENT](https://img.shields.io/badge/PATIENT-dfb317?style=flat-square) ![CARD](https://img.shields.io/badge/CARD-2da44e?style=flat-square) ![COMPARE](https://img.shields.io/badge/COMPARE-8250df?style=flat-square) ![COMPLIANCE](https://img.shields.io/badge/COMPLIANCE-d73a49?style=flat-square) ![PYTHON](https://img.shields.io/badge/PYTHON-1f6feb?style=flat-square) ![LICENSE](https://img.shields.io/badge/LICENSE-555555?style=flat-square) ![MIT](https://img.shields.io/badge/MIT-1f6feb?style=flat-square)
+![ badges ](assets/badges/badges_header.svg)
 
 **Язык / Language:** [中文](README.md) · [English](README_EN.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Français](README_FR.md) · [Русский](README_RU.md)
 
@@ -10,7 +10,7 @@
 
 ## Теги
 
-![Инструкция к препарату](https://img.shields.io/badge/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%BA%20%D0%BF%D1%80%D0%B5%D0%BF%D0%B0%D1%80%D0%B0%D1%82%D1%83-lightgrey?style=flat-square) ![12 модулей](https://img.shields.io/badge/12%20%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B5%D0%B9-lightgrey?style=flat-square) ![Разделы NMPA](https://img.shields.io/badge/%D0%A0%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%D1%8B%20NMPA-lightgrey?style=flat-square) ![FDA SPL](https://img.shields.io/badge/FDA%20SPL-lightgrey?style=flat-square) ![JSON Schema](https://img.shields.io/badge/JSON%20Schema-lightgrey?style=flat-square) ![Происхождение полей](https://img.shields.io/badge/%D0%9F%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%D0%BB%D0%B5%D0%B9-lightgrey?style=flat-square) ![Проверка по оригиналу](https://img.shields.io/badge/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D0%BF%D0%BE%20%D0%BE%D1%80%D0%B8%D0%B3%D0%B8%D0%BD%D0%B0%D0%BB%D1%83-lightgrey?style=flat-square) ![Краткая версия](https://img.shields.io/badge/%D0%9A%D1%80%D0%B0%D1%82%D0%BA%D0%B0%D1%8F%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-lightgrey?style=flat-square) ![Полная версия](https://img.shields.io/badge/%D0%9F%D0%BE%D0%BB%D0%BD%D0%B0%D1%8F%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-lightgrey?style=flat-square) ![Версия для пациента](https://img.shields.io/badge/%D0%92%D0%B5%D1%80%D1%81%D0%B8%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D0%B0%D1%86%D0%B8%D0%B5%D0%BD%D1%82%D0%B0-lightgrey?style=flat-square) ![Для пожилых](https://img.shields.io/badge/%D0%94%D0%BB%D1%8F%20%D0%BF%D0%BE%D0%B6%D0%B8%D0%BB%D1%8B%D1%85-lightgrey?style=flat-square) ![Карточка](https://img.shields.io/badge/%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B0-lightgrey?style=flat-square) ![Сравнение препаратов](https://img.shields.io/badge/%D0%A1%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%B5%D0%BF%D0%B0%D1%80%D0%B0%D1%82%D0%BE%D0%B2-lightgrey?style=flat-square) ![Проверка фармацевтом](https://img.shields.io/badge/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D1%84%D0%B0%D1%80%D0%BC%D0%B0%D1%86%D0%B5%D0%B2%D1%82%D0%BE%D0%BC-lightgrey?style=flat-square) ![Соответствие](https://img.shields.io/badge/%D0%A1%D0%BE%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%B8%D0%B5-lightgrey?style=flat-square) ![Офлайн](https://img.shields.io/badge/%D0%9E%D1%84%D0%BB%D0%B0%D0%B9%D0%BD-lightgrey?style=flat-square) ![Стандартная библиотека Python](https://img.shields.io/badge/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F%20%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%20Python-lightgrey?style=flat-square) ![Навык WorkBuddy](https://img.shields.io/badge/%D0%9D%D0%B0%D0%B2%D1%8B%D0%BA%20WorkBuddy-lightgrey?style=flat-square)
+![ tags ](assets/badges/tags_ru.svg)
 
 ---
 
@@ -65,6 +65,7 @@ drug-label-structurizer/
 ├── assets/
 │   ├── label_html_template.html
 │   ├── patient_version_template.md
+│   └── badges/                               # README local SVG badges
 │   └── skill_icon_512.png
 └── examples/                   # вымышленный пример
 ```
