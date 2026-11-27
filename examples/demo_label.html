@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!--
+  drug-label-structurizer HTML 母版 v0.2.0
+  由 scripts/render.py 填充。占位符为双下划线包裹的大写名称：
+    TITLE SUBTITLE BODY_CLASS WARNING DATASOURCE TOC SECTIONS REFERENCES FOOTER
+  （此注释里故意不写完整占位符，避免被脚本误替换）
+  BODY_CLASS：普通版为空；患者版/大字版为 wb-large。
+  手工使用时：所有填入的文字必须先做 HTML 转义（& < > " '），不得直接拼接原文。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>示例片 · 结构化说明书</title>
+<style>
+  :root{--c-main:#15527a;--c-accent:#1f6f9e;--c-line:#c9d4dd;--c-soft:#eef5fb;}
+  body{margin:0;background:#f2f4f7;}
+  .wb-wrap{max-width:720px;margin:0 auto;padding:18px 16px 30px;background:#fff;
+    font-family:'Source Han Sans SC','Noto Sans CJK SC','Noto Sans SC','WenQuanYi Micro Hei','PingFang SC',sans-serif;
+    color:#333;font-size:15px;line-height:1.85;}
+  .wb-h1{font-size:22px;font-weight:800;color:var(--c-main);text-align:center;margin:4px 0 2px;}
+  .wb-sub{font-size:13px;color:#5f6f7f;text-align:center;margin:0 0 14px;}
+  .wb-h2{font-size:18px;font-weight:700;color:var(--c-main);margin:28px 0 12px;padding:8px 12px;
+    background:var(--c-soft);border-left:5px solid var(--c-accent);}
+  .wb-h3{font-size:15.5px;font-weight:600;color:var(--c-accent);margin:20px 0 8px;}
+  .wb-p{font-size:14.5px;line-height:1.85;color:#2b2b2b;margin:10px 0;white-space:pre-wrap;}
+  .wb-info{border-left:4px solid var(--c-accent);background:var(--c-soft);color:#1d3b52;
+    padding:10px 14px;font-size:13px;line-height:1.8;margin:12px 0;border-radius:0 4px 4px 0;}
+  .wb-warn{border:2px solid #222;background:#fff7db;color:#5a4300;
+    padding:10px 14px;font-size:13.5px;line-height:1.8;margin:12px 0;border-radius:4px;}
+  .wb-warn.wb-none{border:1px dashed #b8c2cc;background:#fafbfc;color:#6b7785;}
+  .wb-tbl{border-collapse:collapse;width:100%;margin:14px 0 18px;font-size:13.5px;line-height:1.7;color:#333;}
+  .wb-tbl th{border:1px solid var(--c-line);background:var(--c-accent);color:#fff;padding:8px 10px;text-align:left;font-weight:600;}
+  .wb-tbl td{border:1px solid var(--c-line);padding:8px 10px;vertical-align:top;white-space:pre-wrap;}
+  .wb-tbl tbody tr:nth-child(even){background:#f6fafc;}
+  .wb-kv td:first-child{width:28%;color:#1d3b52;font-weight:600;}
+  .wb-tag{display:inline-block;font-size:12px;color:#8a4b00;background:#fff1d6;border-radius:3px;padding:0 4px;margin-left:4px;}
+  .wb-toc{background:#f7fafc;border:1px solid #e3ebf2;border-radius:6px;padding:12px 16px;margin:14px 0;font-size:13.5px;}
+  .wb-toc strong{display:block;margin-bottom:6px;color:var(--c-main);font-size:14px;}
+  .wb-toc a{display:block;color:var(--c-accent);text-decoration:none;padding:3px 0;line-height:1.9;}
+  .wb-toc a:hover,.wb-back a:hover{text-decoration:underline;}
+  .wb-back{text-align:right;margin:6px 0 2px;}
+  .wb-back a,.wb-top a{color:var(--c-accent);text-decoration:none;font-size:13px;}
+  .wb-ul{font-size:14px;line-height:1.8;color:#2b2b2b;padding-left:22px;margin:10px 0;}
+  .wb-ul li{margin:4px 0;}
+  .wb-top{text-align:center;margin:18px 0 8px;}
+  .wb-ft{font-size:12.5px;color:#5f6f7f;line-height:1.7;margin-top:26px;padding-top:14px;border-top:1px solid #e3ebf2;}
+
+  /* 患者版 / 大字版（适老化） */
+  .wb-large .wb-wrap{font-size:19px;line-height:1.9;}
+  .wb-large .wb-h1{font-size:28px;}
+  .wb-large .wb-h2{font-size:23px;}
+  .wb-large .wb-h3{font-size:20px;}
+  .wb-large .wb-p,.wb-large .wb-ul,.wb-large .wb-tbl,.wb-large .wb-warn,.wb-large .wb-info{font-size:18.5px;}
+  .wb-large .wb-ft{font-size:16px;color:#333;}
+
+  @media print{
+    body{background:#fff;}
+    .wb-wrap{max-width:none;padding:0;color:#000;}
+    .wb-toc,.wb-back,.wb-top{display:none;}
+    .wb-h2{background:none;border-left:4px solid #000;color:#000;break-after:avoid;}
+    .wb-h3{color:#000;break-after:avoid;}
+    .wb-tbl th{background:#e6e6e6;color:#000;}
+    .wb-tbl tr,.wb-warn{break-inside:avoid;}
+    .wb-warn{background:#fff;color:#000;}
+    .wb-info{background:#fff;color:#000;border-left-color:#000;}
+    a{color:#000;text-decoration:none;}
+    @page{size:A4;margin:16mm 14mm;}
+  }
+</style>
+</head>
+<body class="">
+<div class="wb-wrap">
+
+  <h1 class="wb-h1" id="top">示例片</h1>
+  <p class="wb-sub">依据：demo_source.txt（虚构示例）｜核准日期：2024-03-01｜修改日期：2025-06-15｜复核状态：待复核</p>
+
+  <div class="wb-warn wb-none"><strong>警示语：</strong>说明书未载（未提及）</div>
+
+  <div class="wb-info"><strong>数据来源说明：</strong>本文件内容严格取自《示例片说明书》（虚构示例）原文，未联网补充。</div>
+
+  <nav class="wb-toc" id="toc"><strong>目录</strong><a href="#sec1">一、药品基本信息</a><a href="#sec2">二、适应症</a><a href="#sec3">三、用法用量</a><a href="#sec4">四、药理毒理</a><a href="#sec5">五、药代动力学</a><a href="#sec6">六、临床试验</a><a href="#sec7">七、药物相互作用</a><a href="#sec8">八、不良反应</a><a href="#sec9">九、禁忌</a><a href="#sec10">十、注意事项</a><a href="#sec11">十一、特殊人群用药</a><a href="#sec12">十二、药物过量</a><a href="#refs">参考来源</a></nav>
+
+  <section id="sec1"><h2 class="wb-h2">一、药品基本信息</h2>
+<h3 class="wb-h3">基本信息</h3>
+<table class="wb-tbl wb-kv"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>通用名称</td><td>示例片</td></tr><tr><td>商品名称</td><td>未提及</td></tr><tr><td>英文名称</td><td>Exemplar Tablets</td></tr><tr><td>汉语拼音</td><td>Shili Pian</td></tr><tr><td>剂型</td><td>片剂</td></tr><tr><td>规格</td><td>10mg</td></tr><tr><td>性状</td><td>本品为白色圆形片。</td></tr><tr><td>贮藏</td><td>密封，不超过25℃保存。</td></tr><tr><td>包装</td><td>铝塑泡罩包装，每盒12片。</td></tr><tr><td>有效期</td><td>24个月</td></tr><tr><td>执行标准</td><td>示例标准YBH00000000</td></tr><tr><td>批准文号</td><td>国药准字H00000000（虚构）</td></tr><tr><td>上市许可持有人</td><td>示例药业有限公司（虚构）</td></tr><tr><td>生产企业</td><td>示例药业有限公司（虚构）</td></tr><tr><td>ATC 编码</td><td>未提及</td></tr><tr><td>医保编码</td><td>未提及</td></tr><tr><td>药品本位码</td><td>未提及</td></tr></tbody></table>
+<h3 class="wb-h3">成份</h3>
+<p class="wb-p">本品主要成份为示例素。辅料为：乳糖、微晶纤维素、硬脂酸镁。</p>
+<table class="wb-tbl"><thead><tr><th>名称</th><th>化学名称</th><th>分子式</th><th>分子量</th></tr></thead><tbody><tr><td>示例素</td><td>未提及</td><td>未提及</td><td>未提及</td></tr></tbody></table>
+<table class="wb-tbl wb-kv"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>辅料</td><td>乳糖；微晶纤维素；硬脂酸镁</td></tr></tbody></table>
+<h3 class="wb-h3">警示语</h3>
+<p class="wb-p">未提及</p>
+<h3 class="wb-h3">核准与修改日期</h3>
+<table class="wb-tbl wb-kv"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>核准日期</td><td>2024-03-01</td></tr><tr><td>修改日期</td><td>2025-06-15</td></tr></tbody></table>
+<p class="wb-back"><a href="#toc">↑ 返回目录</a></p></section>
+<section id="sec2"><h2 class="wb-h2">二、适应症</h2>
+<h3 class="wb-h3">说明书原文</h3>
+<p class="wb-p">用于成人示例性症状的缓解。</p>
+<h3 class="wb-h3">结构化条目</h3>
+<table class="wb-tbl"><thead><tr><th>编号</th><th>详述</th><th>人群</th></tr></thead><tbody><tr><td>IND1</td><td>示例性症状的缓解</td><td>成人</td></tr></tbody></table>
+<p class="wb-back"><a href="#toc">↑ 返回目录</a></p></section>
+<section id="sec3"><h2 class="wb-h2">三、用法用量</h2>
+<h3 class="wb-h3">说明书原文</h3>
+<p class="wb-p">口服。成人一次10mg，一日2次，餐后服用。一日最大剂量不超过40mg。
+中度肾功能损害者一次10mg，一日1次。</p>
+<h3 class="wb-h3">结构化条目</h3>
+<table class="wb-tbl"><thead><tr><th>对应适应症</th><th>人群</th><th>给药途径</th><th>维持剂量</th><th>最大剂量</th><th>给药说明</th><th>剂量调整</th></tr></thead><tbody><tr><td>IND1</td><td>成人</td><td>口服</td><td>一次10mg，一日2次</td><td>一日最大剂量不超过40mg</td><td>餐后服用</td><td>肾功能：中度肾功能损害者一次10mg，一日1次；肝功能：未提及</td></tr></tbody></table>
+<p class="wb-back"><a href="#toc">↑ 返回目录</a></p></section>
+<section id="sec4"><h2 class="wb-h2">四、药理毒理</h2>
+<h3 class="wb-h3">说明书原文</h3>
+<p class="wb-p">示例素为虚构化合物，此处为演示文字。</p>
+<p class="wb-back"><a href="#toc">↑ 返回目录</a></p></section>
+<section id="sec5"><h2 class="wb-h2">五、药代动力学</h2>
+<h3 class="wb-h3">说明书原文</h3>
+<p class="wb-p">口服后约1小时达血药峰浓度，主要经肾脏排泄。</p>
+<table class="wb-tbl wb-kv"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>吸收</td><td>口服后约1小时达血药峰浓度</td></tr><tr><td>排泄</td><td>主要经肾脏排泄</td></tr></tbody></table>
+<p class="wb-back"><a href="#toc">↑ 返回目录</a></p></section>
+<section id="sec6"><h2 class="wb-h2">六、临床试验</h2>
+<h3 class="wb-h3">说明书原文</h3>
+<p class="wb-p">未提及</p>
+<p class="wb-back"><a href="#toc">↑ 返回目录</a></p></section>
+<section id="sec7"><h2 class="wb-h2">七、药物相互作用</h2>
+<h3 class="wb-h3">说明书原文</h3>
+<p class="wb-p">与强效肝药酶抑制剂合用可能升高本品血药浓度，合用时应谨慎。</p>
+<h3 class="wb-h3">结构化条目</h3>
+<table class="wb-tbl"><thead><tr><th>合用药物/食物</th><th>影响类型</th><th>说明书建议</th><th>强度分级</th></tr></thead><tbody><tr><td>强效肝药酶抑制剂</td><td>升高本药暴露</td><td>合用时应谨慎</td><td>未提及</td></tr></tbody></table>
+<p class="wb-back"><a href="#toc">↑ 返回目录</a></p></section>
+<section id="sec8"><h2 class="wb-h2">八、不良反应</h2>
+<h3 class="wb-h3">说明书原文</h3>
+<p class="wb-p">常见（≥1%，&lt;10%）：头痛、恶心。
+偶见（≥0.1%，&lt;1%）：皮疹。
+罕见严重过敏反应，一旦发生应立即停药并就医。</p>
+<table class="wb-tbl wb-kv"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>上市后经验</td><td>未提及</td></tr></tbody></table>
+<h3 class="wb-h3">按频次</h3>
+<table class="wb-tbl"><thead><tr><th>系统器官分类</th><th>频次</th><th>不良反应</th></tr></thead><tbody><tr><td>未提及</td><td>常见（≥1%，&lt;10%）</td><td>头痛、恶心</td></tr><tr><td>未提及</td><td>偶见（≥0.1%，&lt;1%）</td><td>皮疹</td></tr></tbody></table>
+<h3 class="wb-h3">严重不良反应</h3>
+<ul class="wb-ul"><li>罕见严重过敏反应，一旦发生应立即停药并就医。</li></ul>
+<p class="wb-back"><a href="#toc">↑ 返回目录</a></p></section>
+<section id="sec9"><h2 class="wb-h2">九、禁忌</h2>
+<h3 class="wb-h3">说明书原文</h3>
+<p class="wb-p">对本品任何成份过敏者禁用。
+重度肝功能损害者禁用。</p>
+<h3 class="wb-h3">结构化条目</h3>
+<table class="wb-tbl"><thead><tr><th>禁忌情形</th></tr></thead><tbody><tr><td>对本品任何成份过敏者</td></tr><tr><td>重度肝功能损害者</td></tr></tbody></table>
+<p class="wb-back"><a href="#toc">↑ 返回目录</a></p></section>
+<section id="sec10"><h2 class="wb-h2">十、注意事项</h2>
+<h3 class="wb-h3">说明书原文</h3>
+<p class="wb-p">1. 服药期间避免饮酒。
+2. 驾驶或操作机械者慎用。</p>
+<table class="wb-tbl wb-kv"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>药物滥用和药物依赖</td><td>未提及</td></tr></tbody></table>
+<h3 class="wb-h3">结构化条目</h3>
+<table class="wb-tbl"><thead><tr><th>类别</th><th>text</th></tr></thead><tbody><tr><td>饮酒</td><td>服药期间避免饮酒。</td></tr><tr><td>驾驶/操作机械</td><td>驾驶或操作机械者慎用。</td></tr></tbody></table>
+<p class="wb-back"><a href="#toc">↑ 返回目录</a></p></section>
+<section id="sec11"><h2 class="wb-h2">十一、特殊人群用药</h2>
+<table class="wb-tbl wb-kv"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>孕妇及哺乳期妇女用药</td><td>尚不明确</td></tr><tr><td>儿童用药</td><td>儿童用药的安全性和有效性尚未确立。</td></tr><tr><td>老年用药</td><td>老年患者无需调整剂量。</td></tr><tr><td>肾功能损害</td><td>中度肾功能损害者一次10mg，一日1次。</td></tr><tr><td>肝功能损害</td><td>重度肝功能损害者禁用。</td></tr></tbody></table>
+<p class="wb-back"><a href="#toc">↑ 返回目录</a></p></section>
+<section id="sec12"><h2 class="wb-h2">十二、药物过量</h2>
+<h3 class="wb-h3">说明书原文</h3>
+<p class="wb-p">过量可能出现嗜睡。应给予对症支持治疗。</p>
+<table class="wb-tbl wb-kv"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>症状</td><td>嗜睡</td></tr><tr><td>处理</td><td>对症支持治疗</td></tr></tbody></table>
+<p class="wb-back"><a href="#toc">↑ 返回目录</a></p></section>
+
+  <section id="refs"><h2 class="wb-h2">参考来源</h2><p class="wb-p">本文件未联网补充，无外部参考来源。</p></section>
+
+  <p class="wb-top"><a href="#top">↑ 返回顶部</a></p>
+
+  <div class="wb-ft"><strong>免责与复核声明：</strong>整理依据：《示例片说明书》（商品名：未提及；上市许可持有人：示例药业有限公司（虚构）；批准文号：国药准字H00000000（虚构））。本文件内容严格取自该说明书原文，未联网补充，未引入任何外部来源。本文件仅供信息整理与学习参考，不构成任何诊疗建议，具体用药请遵说明书及医师/药师的专业判断。AI 整理结果须经具备资质的医药专业人员复核后方可使用。当前复核状态：待复核。</div>
+
+</div>
+</body>
+</html>

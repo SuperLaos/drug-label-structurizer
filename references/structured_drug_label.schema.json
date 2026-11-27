@@ -1,0 +1,1046 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "StructuredDrugLabel",
+  "description": "drug-label-structurizer 机器可读层 v0.2.0。12 模块全部必填；缺项填 未提及 / 不适用；原文写“尚不明确”时原样保留。非原文内容必须用 field 对象并标注 source_type 与 ref_id。",
+  "type": "object",
+  "additionalProperties": false,
+  "patternProperties": {
+    "^x_": {}
+  },
+  "required": [
+    "meta",
+    "product",
+    "warnings",
+    "indications",
+    "dosage",
+    "pharmacology_toxicology",
+    "pharmacokinetics",
+    "clinical_trials",
+    "drug_interactions",
+    "adverse_reactions",
+    "contraindications",
+    "precautions",
+    "special_populations",
+    "overdosage"
+  ],
+  "definitions": {
+    "absent": {
+      "type": "string",
+      "enum": [
+        "未提及",
+        "不适用",
+        "尚不明确"
+      ],
+      "description": "未提及=说明书未载；不适用=该药品/场景不适用；尚不明确=仅当说明书原文如此表述时使用，须原样保留"
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": [
+        "原文",
+        "联网补充",
+        "监管差异"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "field": {
+      "type": "object",
+      "description": "带出处的字段值。source_type 为 联网补充/监管差异 时必须给 ref_id；监管差异还须给 region",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "source_type"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_type": {
+          "$ref": "#/definitions/sourceType"
+        },
+        "ref_id": {
+          "type": "string",
+          "pattern": "^R[0-9]+$"
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string",
+          "description": "原文逐字摘录，供脚本核对"
+        },
+        "ocr_uncertain": {
+          "type": "boolean",
+          "description": "OCR 识别存疑，须人工核对"
+        }
+      }
+    },
+    "text": {
+      "description": "普通字符串（视为说明书原文或 absent 取值）或带出处的 field 对象",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "$ref": "#/definitions/field"
+        }
+      ]
+    },
+    "textList": {
+      "oneOf": [
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/text"
+          }
+        },
+        {
+          "$ref": "#/definitions/absent"
+        }
+      ]
+    },
+    "keyPoints": {
+      "type": "array",
+      "minItems": 1,
+      "description": "要点版内容：point 必须由说明书原文原句或片段组成，可用“……”省略中间内容，多段用“；”连接，不得改写措辞；校验脚本逐段对照原文",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topic",
+          "point"
+        ],
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "point": {
+            "$ref": "#/definitions/text"
+          }
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "headers",
+        "rows"
+      ],
+      "description": "原样保留的说明书表格；rows 单元格须为原文",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "headers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/text"
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "source_file",
+        "label_type",
+        "approval_date",
+        "revision_dates",
+        "data_source_statement",
+        "web_supplemented",
+        "annotations",
+        "references",
+        "review"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "0.2.0"
+          ]
+        },
+        "source_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "源文件 SHA-256 指纹"
+        },
+        "label_type": {
+          "type": "string",
+          "enum": [
+            "化学药品",
+            "治疗用生物制品",
+            "预防用生物制品",
+            "中药",
+            "天然药物",
+            "其他"
+          ]
+        },
+        "approval_date": {
+          "oneOf": [
+            {
+              "$ref": "#/definitions/date"
+            },
+            {
+              "$ref": "#/definitions/absent"
+            }
+          ]
+        },
+        "revision_dates": {
+          "oneOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/date"
+              }
+            },
+            {
+              "$ref": "#/definitions/absent"
+            }
+          ]
+        },
+        "version": {
+          "type": "string"
+        },
+        "data_source_statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "web_supplemented": {
+          "type": "boolean",
+          "description": "是否含联网补充/监管差异内容"
+        },
+        "annotations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "未提及",
+              "不适用",
+              "【联网补充】",
+              "【监管差异】"
+            ]
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^R[0-9]+$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string"
+              },
+              "region": {
+                "type": "string"
+              },
+              "accessed": {
+                "$ref": "#/definitions/date"
+              }
+            }
+          }
+        },
+        "ocr": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "used": {
+              "type": "boolean"
+            },
+            "low_confidence_spots": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "待复核",
+                "已复核",
+                "退回修改"
+              ]
+            },
+            "reviewer": {
+              "type": "string"
+            },
+            "review_date": {
+              "$ref": "#/definitions/date"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "extracted_at": {
+          "type": "string"
+        },
+        "corrections": {
+          "type": "array",
+          "description": "原件识别/录入错误的更正记录。只有经用户确认后才能更正；source.txt 与 JSON 同步更正",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "original",
+              "corrected",
+              "location",
+              "confirmed_by"
+            ],
+            "properties": {
+              "original": {
+                "type": "string",
+                "minLength": 1
+              },
+              "corrected": {
+                "type": "string",
+                "minLength": 1
+              },
+              "location": {
+                "type": "string",
+                "minLength": 1
+              },
+              "confirmed_by": {
+                "type": "string",
+                "minLength": 1
+              },
+              "date": {
+                "$ref": "#/definitions/date"
+              }
+            }
+          }
+        }
+      }
+    },
+    "product": {
+      "type": "object",
+      "description": "模块一：药品基本信息（【药品名称】【成份】【性状】【规格】【贮藏】【包装】【有效期】【执行标准】【批准文号】【上市许可持有人】【生产企业】）",
+      "additionalProperties": false,
+      "required": [
+        "generic_name",
+        "trade_name",
+        "english_name",
+        "pinyin",
+        "composition",
+        "dosage_form",
+        "appearance",
+        "strengths",
+        "storage",
+        "packaging",
+        "shelf_life",
+        "standard",
+        "approval_number",
+        "mah",
+        "manufacturer"
+      ],
+      "properties": {
+        "generic_name": {
+          "$ref": "#/definitions/text"
+        },
+        "trade_name": {
+          "$ref": "#/definitions/text"
+        },
+        "english_name": {
+          "$ref": "#/definitions/text"
+        },
+        "pinyin": {
+          "$ref": "#/definitions/text"
+        },
+        "composition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "$ref": "#/definitions/text"
+            },
+            "active_ingredients": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "$ref": "#/definitions/text"
+                  },
+                  "chem_name": {
+                    "$ref": "#/definitions/text"
+                  },
+                  "formula": {
+                    "$ref": "#/definitions/text"
+                  },
+                  "molecular_weight": {
+                    "$ref": "#/definitions/text"
+                  },
+                  "amount": {
+                    "$ref": "#/definitions/text"
+                  }
+                }
+              }
+            },
+            "excipients": {
+              "$ref": "#/definitions/textList"
+            },
+            "tcm_formula": {
+              "$ref": "#/definitions/textList",
+              "description": "中药处方组成"
+            }
+          }
+        },
+        "dosage_form": {
+          "$ref": "#/definitions/text"
+        },
+        "appearance": {
+          "$ref": "#/definitions/text"
+        },
+        "strengths": {
+          "$ref": "#/definitions/textList"
+        },
+        "storage": {
+          "$ref": "#/definitions/text"
+        },
+        "packaging": {
+          "$ref": "#/definitions/text"
+        },
+        "shelf_life": {
+          "$ref": "#/definitions/text"
+        },
+        "standard": {
+          "$ref": "#/definitions/text"
+        },
+        "approval_number": {
+          "$ref": "#/definitions/text"
+        },
+        "mah": {
+          "$ref": "#/definitions/text"
+        },
+        "manufacturer": {
+          "$ref": "#/definitions/text"
+        },
+        "atc": {
+          "$ref": "#/definitions/text",
+          "description": "说明书通常不载；有值时须为 field 对象并标注来源"
+        },
+        "nhsa_code": {
+          "$ref": "#/definitions/text",
+          "description": "同上：医保编码"
+        },
+        "drug_standard_code": {
+          "$ref": "#/definitions/text",
+          "description": "同上：药品本位码"
+        }
+      }
+    },
+    "warnings": {
+      "type": "object",
+      "description": "【警示语】（对应 FDA SPL Boxed Warning）",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "#/definitions/text"
+        },
+        "spl_boxed_warning": {
+          "$ref": "#/definitions/text",
+          "description": "境外 Boxed Warning，仅以【监管差异】field 对象填写"
+        },
+        "key_points": {
+          "$ref": "#/definitions/keyPoints"
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/table"
+          }
+        }
+      }
+    },
+    "indications": {
+      "type": "object",
+      "description": "模块二：【适应症】（中药为【功能主治】）",
+      "additionalProperties": false,
+      "required": [
+        "heading",
+        "text"
+      ],
+      "properties": {
+        "heading": {
+          "type": "string",
+          "enum": [
+            "适应症",
+            "功能主治"
+          ]
+        },
+        "text": {
+          "$ref": "#/definitions/text"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "detail"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "供 dosage.items[].indication_ref 引用，如 IND1"
+              },
+              "category": {
+                "$ref": "#/definitions/text"
+              },
+              "detail": {
+                "$ref": "#/definitions/text"
+              },
+              "population": {
+                "$ref": "#/definitions/text"
+              },
+              "limitation": {
+                "$ref": "#/definitions/text"
+              }
+            }
+          }
+        },
+        "key_points": {
+          "$ref": "#/definitions/keyPoints"
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/table"
+          }
+        }
+      }
+    },
+    "dosage": {
+      "type": "object",
+      "description": "模块三：【用法用量】",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "#/definitions/text"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "population"
+            ],
+            "properties": {
+              "indication_ref": {
+                "type": "string"
+              },
+              "population": {
+                "$ref": "#/definitions/text"
+              },
+              "route": {
+                "$ref": "#/definitions/text"
+              },
+              "strength_ref": {
+                "$ref": "#/definitions/text"
+              },
+              "initial_dose": {
+                "$ref": "#/definitions/text"
+              },
+              "maintenance": {
+                "$ref": "#/definitions/text"
+              },
+              "frequency": {
+                "$ref": "#/definitions/text"
+              },
+              "max_dose": {
+                "$ref": "#/definitions/text"
+              },
+              "duration": {
+                "$ref": "#/definitions/text"
+              },
+              "adjustment": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "renal": {
+                    "$ref": "#/definitions/text"
+                  },
+                  "hepatic": {
+                    "$ref": "#/definitions/text"
+                  },
+                  "other": {
+                    "$ref": "#/definitions/text"
+                  }
+                }
+              },
+              "monitoring": {
+                "$ref": "#/definitions/text"
+              },
+              "administration_notes": {
+                "$ref": "#/definitions/text"
+              }
+            }
+          }
+        },
+        "key_points": {
+          "$ref": "#/definitions/keyPoints"
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/table"
+          }
+        }
+      }
+    },
+    "pharmacology_toxicology": {
+      "type": "object",
+      "description": "模块四：【药理毒理】",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "#/definitions/text"
+        },
+        "pharmacology": {
+          "$ref": "#/definitions/text"
+        },
+        "toxicology": {
+          "$ref": "#/definitions/text"
+        },
+        "key_points": {
+          "$ref": "#/definitions/keyPoints"
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/table"
+          }
+        }
+      }
+    },
+    "pharmacokinetics": {
+      "type": "object",
+      "description": "模块五：【药代动力学】",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "#/definitions/text"
+        },
+        "absorption": {
+          "$ref": "#/definitions/text"
+        },
+        "distribution": {
+          "$ref": "#/definitions/text"
+        },
+        "metabolism": {
+          "$ref": "#/definitions/text"
+        },
+        "excretion": {
+          "$ref": "#/definitions/text"
+        },
+        "special_populations": {
+          "$ref": "#/definitions/text"
+        },
+        "key_points": {
+          "$ref": "#/definitions/keyPoints"
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/table"
+          }
+        }
+      }
+    },
+    "clinical_trials": {
+      "type": "object",
+      "description": "模块六：【临床试验】（仅限说明书内记载）",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "#/definitions/text"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "#/definitions/text"
+              },
+              "design": {
+                "$ref": "#/definitions/text"
+              },
+              "population": {
+                "$ref": "#/definitions/text"
+              },
+              "endpoints": {
+                "$ref": "#/definitions/text"
+              },
+              "results": {
+                "$ref": "#/definitions/text"
+              }
+            }
+          }
+        },
+        "key_points": {
+          "$ref": "#/definitions/keyPoints"
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/table"
+          }
+        }
+      }
+    },
+    "drug_interactions": {
+      "type": "object",
+      "description": "模块七：【药物相互作用】",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "#/definitions/text"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "agent"
+            ],
+            "properties": {
+              "agent": {
+                "$ref": "#/definitions/text"
+              },
+              "effect": {
+                "type": "string",
+                "enum": [
+                  "升高本药暴露",
+                  "降低本药暴露",
+                  "升高合用药暴露",
+                  "降低合用药暴露",
+                  "药效学相互作用",
+                  "食物/饮品",
+                  "其他",
+                  "未明确"
+                ]
+              },
+              "mechanism": {
+                "$ref": "#/definitions/text"
+              },
+              "advice": {
+                "$ref": "#/definitions/text"
+              },
+              "severity": {
+                "$ref": "#/definitions/text",
+                "description": "说明书一般不分级，默认 未提及；有值须为带出处的 field 对象"
+              }
+            }
+          }
+        },
+        "key_points": {
+          "$ref": "#/definitions/keyPoints"
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/table"
+          }
+        }
+      }
+    },
+    "adverse_reactions": {
+      "type": "object",
+      "description": "模块八：【不良反应】",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "#/definitions/text"
+        },
+        "clinical": {
+          "$ref": "#/definitions/textList"
+        },
+        "by_frequency": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "reaction"
+            ],
+            "properties": {
+              "soc": {
+                "$ref": "#/definitions/text",
+                "description": "系统器官分类（按原文；原文无则 未提及）"
+              },
+              "frequency": {
+                "$ref": "#/definitions/text",
+                "description": "频次，照原文表述"
+              },
+              "reaction": {
+                "$ref": "#/definitions/text"
+              },
+              "incidence": {
+                "$ref": "#/definitions/text"
+              }
+            }
+          }
+        },
+        "serious": {
+          "$ref": "#/definitions/textList"
+        },
+        "post_marketing": {
+          "$ref": "#/definitions/textList"
+        },
+        "key_points": {
+          "$ref": "#/definitions/keyPoints"
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/table"
+          }
+        }
+      }
+    },
+    "contraindications": {
+      "type": "object",
+      "description": "模块九：【禁忌】",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "#/definitions/text"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "condition"
+            ],
+            "properties": {
+              "condition": {
+                "$ref": "#/definitions/text"
+              },
+              "detail": {
+                "$ref": "#/definitions/text"
+              }
+            }
+          }
+        },
+        "key_points": {
+          "$ref": "#/definitions/keyPoints"
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/table"
+          }
+        }
+      }
+    },
+    "precautions": {
+      "type": "object",
+      "description": "模块十：【注意事项】（含【药物滥用和药物依赖】）",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "#/definitions/text"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "category": {
+                "$ref": "#/definitions/text"
+              },
+              "text": {
+                "$ref": "#/definitions/text"
+              }
+            }
+          }
+        },
+        "drug_abuse_dependence": {
+          "$ref": "#/definitions/text"
+        },
+        "key_points": {
+          "$ref": "#/definitions/keyPoints"
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/table"
+          }
+        }
+      }
+    },
+    "special_populations": {
+      "type": "object",
+      "description": "模块十一：【孕妇及哺乳期妇女用药】【儿童用药】【老年用药】+ 肝/肾功能损害",
+      "additionalProperties": false,
+      "required": [
+        "pregnancy_lactation",
+        "pediatric",
+        "geriatric",
+        "renal_impairment",
+        "hepatic_impairment"
+      ],
+      "properties": {
+        "pregnancy_lactation": {
+          "$ref": "#/definitions/text"
+        },
+        "pediatric": {
+          "$ref": "#/definitions/text"
+        },
+        "geriatric": {
+          "$ref": "#/definitions/text"
+        },
+        "renal_impairment": {
+          "$ref": "#/definitions/text"
+        },
+        "hepatic_impairment": {
+          "$ref": "#/definitions/text"
+        },
+        "other": {
+          "$ref": "#/definitions/textList"
+        },
+        "key_points": {
+          "$ref": "#/definitions/keyPoints"
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/table"
+          }
+        }
+      }
+    },
+    "overdosage": {
+      "type": "object",
+      "description": "模块十二：【药物过量】",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "#/definitions/text"
+        },
+        "symptoms": {
+          "$ref": "#/definitions/text"
+        },
+        "management": {
+          "$ref": "#/definitions/text"
+        },
+        "key_points": {
+          "$ref": "#/definitions/keyPoints"
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/table"
+          }
+        }
+      }
+    }
+  }
+}

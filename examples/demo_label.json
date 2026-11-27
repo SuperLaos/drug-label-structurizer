@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "schema_version": "0.2.0",
+    "source_file": "demo_source.txt（虚构示例）",
+    "label_type": "化学药品",
+    "approval_date": "2024-03-01",
+    "revision_dates": ["2025-06-15"],
+    "data_source_statement": "本文件内容严格取自《示例片说明书》（虚构示例）原文，未联网补充。",
+    "web_supplemented": false,
+    "annotations": ["未提及"],
+    "references": [],
+    "review": { "status": "待复核" },
+    "extracted_at": "2026-11-24"
+  },
+  "product": {
+    "generic_name": "示例片",
+    "trade_name": "未提及",
+    "english_name": "Exemplar Tablets",
+    "pinyin": "Shili Pian",
+    "composition": {
+      "text": "本品主要成份为示例素。辅料为：乳糖、微晶纤维素、硬脂酸镁。",
+      "active_ingredients": [ { "name": "示例素", "chem_name": "未提及", "formula": "未提及", "molecular_weight": "未提及" } ],
+      "excipients": ["乳糖", "微晶纤维素", "硬脂酸镁"]
+    },
+    "dosage_form": "片剂",
+    "appearance": "本品为白色圆形片。",
+    "strengths": ["10mg"],
+    "storage": "密封，不超过25℃保存。",
+    "packaging": "铝塑泡罩包装，每盒12片。",
+    "shelf_life": "24个月",
+    "standard": "示例标准YBH00000000",
+    "approval_number": "国药准字H00000000（虚构）",
+    "mah": "示例药业有限公司（虚构）",
+    "manufacturer": "示例药业有限公司（虚构）",
+    "atc": "未提及",
+    "nhsa_code": "未提及",
+    "drug_standard_code": "未提及"
+  },
+  "warnings": { "text": "未提及" },
+  "indications": {
+    "heading": "适应症",
+    "text": "用于成人示例性症状的缓解。",
+    "items": [ { "id": "IND1", "detail": "示例性症状的缓解", "population": "成人" } ]
+  },
+  "dosage": {
+    "text": "口服。成人一次10mg，一日2次，餐后服用。一日最大剂量不超过40mg。\n中度肾功能损害者一次10mg，一日1次。",
+    "items": [
+      {
+        "indication_ref": "IND1",
+        "population": "成人",
+        "route": "口服",
+        "maintenance": { "value": "一次10mg，一日2次", "source_type": "原文", "quote": "成人一次10mg，一日2次" },
+        "max_dose": "一日最大剂量不超过40mg",
+        "administration_notes": "餐后服用",
+        "adjustment": { "renal": "中度肾功能损害者一次10mg，一日1次", "hepatic": "未提及" }
+      }
+    ]
+  },
+  "pharmacology_toxicology": { "text": "示例素为虚构化合物，此处为演示文字。" },
+  "pharmacokinetics": {
+    "text": "口服后约1小时达血药峰浓度，主要经肾脏排泄。",
+    "absorption": "口服后约1小时达血药峰浓度",
+    "excretion": "主要经肾脏排泄"
+  },
+  "clinical_trials": { "text": "未提及" },
+  "drug_interactions": {
+    "text": "与强效肝药酶抑制剂合用可能升高本品血药浓度，合用时应谨慎。",
+    "items": [
+      { "agent": "强效肝药酶抑制剂", "effect": "升高本药暴露", "advice": "合用时应谨慎", "severity": "未提及" }
+    ]
+  },
+  "adverse_reactions": {
+    "text": "常见（≥1%，<10%）：头痛、恶心。\n偶见（≥0.1%，<1%）：皮疹。\n罕见严重过敏反应，一旦发生应立即停药并就医。",
+    "by_frequency": [
+      { "soc": "未提及", "frequency": "常见（≥1%，<10%）", "reaction": "头痛、恶心" },
+      { "soc": "未提及", "frequency": "偶见（≥0.1%，<1%）", "reaction": "皮疹" }
+    ],
+    "serious": ["罕见严重过敏反应，一旦发生应立即停药并就医。"],
+    "post_marketing": "未提及"
+  },
+  "contraindications": {
+    "text": "对本品任何成份过敏者禁用。\n重度肝功能损害者禁用。",
+    "items": [
+      { "condition": "对本品任何成份过敏者" },
+      { "condition": "重度肝功能损害者" }
+    ]
+  },
+  "precautions": {
+    "text": "1. 服药期间避免饮酒。\n2. 驾驶或操作机械者慎用。",
+    "items": [
+      { "category": "饮酒", "text": "服药期间避免饮酒。" },
+      { "category": "驾驶/操作机械", "text": "驾驶或操作机械者慎用。" }
+    ],
+    "drug_abuse_dependence": "未提及"
+  },
+  "special_populations": {
+    "pregnancy_lactation": "尚不明确",
+    "pediatric": "儿童用药的安全性和有效性尚未确立。",
+    "geriatric": "老年患者无需调整剂量。",
+    "renal_impairment": "中度肾功能损害者一次10mg，一日1次。",
+    "hepatic_impairment": "重度肝功能损害者禁用。"
+  },
+  "overdosage": {
+    "text": "过量可能出现嗜睡。应给予对症支持治疗。",
+    "symptoms": "嗜睡",
+    "management": "对症支持治疗"
+  }
+}
