@@ -5,9 +5,34 @@ from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = SKILL_DIR / "references" / "structured_drug_label.schema.json"
+TERMS_PATH = SKILL_DIR / "references" / "multilingual_terms.json"
 TEMPLATE_PATH = SKILL_DIR / "assets" / "label_html_template.html"
 
 ABSENT = ("未提及", "不适用", "尚不明确")
+
+# 多语言术语别名 -> 内部中文字面值（加载失败时退化为空表，不影响主流程）
+try:
+    _TERMS = json.loads(TERMS_PATH.read_text(encoding="utf-8"))
+    _ALIAS = {}
+    for _canon, _langs in _TERMS["terms"].items():
+        for _lang, _aliases in _langs.items():
+            for _a in _aliases:
+                _ALIAS[_a.strip().lower()] = _canon
+    DISPLAY = _TERMS.get("display_labels", {})
+except Exception:  # noqa: BLE001
+    _ALIAS, DISPLAY = {}, {}
+
+
+def to_canonical(value):
+    """把任一语言的术语说法归一化为内部中文字面值；非术语原样返回。"""
+    if not isinstance(value, str):
+        return value
+    key = value.strip().strip("【】").lower()
+    return _ALIAS.get(key, value)
+
+
+def alias_count():
+    return len(_ALIAS)
 
 # (序号, JSON 键, 中文标题, 英文标题)
 MODULES = [

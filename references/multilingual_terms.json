@@ -1,0 +1,82 @@
+{
+  "version": "1.0",
+  "title": "多语言术语映射表 / Multilingual term mapping",
+  "description": "本技能处理中文 NMPA 说明书，JSON 内部使用固定的中文字面值。用户可用任一语言描述需求，AI 按本表把本国语言说法归一化为内部字面值写入 JSON；渲染输出时再按用户语言显示。校验器也会自动归一化别名，使非中文输入同样可用。",
+  "note": "尚不明确 是说明书原文措辞，不是标签；只有原文如此时才填写，不得由其他语言的说法推断补写。",
+  "terms": {
+    "未提及": {
+      "zh": ["未提及", "未提到", "说明书未载", "没有提到"],
+      "en": ["not mentioned", "not stated", "not specified", "not reported", "absent", "none stated"],
+      "ja": ["記載なし", "未記載", "記載されていない", "記載がない"],
+      "ko": ["언급 없음", "미기재", "기재되지 않음", "언급되지 않음"],
+      "fr": ["non mentionné", "non mentionnée", "non indiqué", "non précisé", "absent"],
+      "ru": ["не указано", "не упоминается", "не приведено", "отсутствует"]
+    },
+    "不适用": {
+      "zh": ["不适用", "不适用该药", "该药不适用"],
+      "en": ["not applicable", "n/a", "na", "does not apply", "inapplicable"],
+      "ja": ["該当なし", "適用外", "該当しない", "適用されない"],
+      "ko": ["해당 없음", "적용 대상 아님", "해당하지 않음"],
+      "fr": ["non applicable", "sans objet", "ne s'applique pas"],
+      "ru": ["неприменимо", "не подлежит применению", "не относится"]
+    },
+    "尚不明确": {
+      "zh": ["尚不明确", "尚不清楚", "不明确"],
+      "en": ["unclear", "not clear", "undefined", "unknown (as stated in source)"],
+      "ja": ["詳細不明", "不明", "はっきりしない"],
+      "ko": ["불명확", "명확하지 않음", "불명"],
+      "fr": ["pas clair", "imprécis", "indéterminé"],
+      "ru": ["неясно", "неуточнено", "не definite"]
+    },
+    "联网补充": {
+      "zh": ["联网补充", "网络补充", "检索补充"],
+      "en": ["web supplement", "online supplement", "external source", "web-sourced"],
+      "ja": ["ネットワーク補足", "オンライン補足", "外部情報"],
+      "ko": ["온라인 보충", "웹 보충", "외부 자료"],
+      "fr": ["complément en ligne", "source externe", "ajout web"],
+      "ru": ["онлайн-дополнение", "внешний источник", "дополнение из сети"]
+    },
+    "监管差异": {
+      "zh": ["监管差异", "法规差异", "境外差异"],
+      "en": ["regulatory difference", "regulatory variation", "jurisdictional difference"],
+      "ja": ["規制差違", "規制の違い", "海外規制差"],
+      "ko": ["규제 차이", "규제 차", "해외 규제 차이"],
+      "fr": ["écart réglementaire", "différence réglementaire"],
+      "ru": ["регуляторное отличие", "различие в регулировании"]
+    },
+    "功能主治": {
+      "zh": ["功能主治", "功能与主治"],
+      "en": ["tcm indications", "functions and indications", "tcm functions"],
+      "ja": ["機能・主治", "効能・主治"],
+      "ko": ["기능·주치", "기능과 주치"],
+      "fr": ["fonctions et indications", "indications MTC"],
+      "ru": ["функции и показания", "показания ТКМ"]
+    }
+  },
+  "display_labels": {
+    "未提及": {
+      "en": "Not mentioned", "ja": "記載なし", "ko": "언급 없음",
+      "fr": "Non mentionné", "ru": "Не указано"
+    },
+    "不适用": {
+      "en": "Not applicable", "ja": "該当なし", "ko": "해당 없음",
+      "fr": "Non applicable", "ru": "Неприменимо"
+    },
+    "尚不明确": {
+      "en": "Unclear", "ja": "詳細不明", "ko": "불명확",
+      "fr": "Pas clair", "ru": "Неясно"
+    },
+    "联网补充": {
+      "en": "Web supplement", "ja": "ネットワーク補足", "ko": "온라인 보충",
+      "fr": "Complément en ligne", "ru": "Онлайн-дополнение"
+    },
+    "监管差异": {
+      "en": "Regulatory difference", "ja": "規制差違", "ko": "규제 차이",
+      "fr": "Écart réglementaire", "ru": "Регуляторное отличие"
+    },
+    "功能主治": {
+      "en": "TCM indications", "ja": "機能・主治", "ko": "기능·주치",
+      "fr": "Fonctions et indications", "ru": "Функции и показания"
+    }
+  }
+}

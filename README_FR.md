@@ -54,15 +54,16 @@ Cette compétence normalise le processus : squelette de 12 modules et champs JSO
 
 ## Fonctionnalités
 
-- **Squelette 12 modules** : correspondance un à un avec les chapitres NMPA, dont avertissement, essais cliniques, abus et dépendance, dates d'approbation/révision ; prend en charge la section MTC 【功能主治】 (indication principale).
-- **JSON Schema validable (draft-07)** : 12 modules obligatoires ; champs absents marqués `未提及` (non mentionné) / `不适用` (non applicable) ; `尚不明确` (pas clair) de la source conservé tel quel ; tout contenu non original doit avoir une provenance.
-- **Quatre annotations** : `未提及` (non mentionné) / `不适用` (non applicable) / `【联网补充】` (complément en ligne) / `【监管差异】` (écart réglementaire), reliées aux références numérotées en fin de document. Les traductions entre parenthèses sont explicatives : le JSON doit contenir les valeurs littérales chinoises telles quelles.
+- **Squelette 12 modules** : correspondance un à un avec les chapitres NMPA, dont avertissement, essais cliniques, abus et dépendance, dates d'approbation/révision ; prend en charge la section MTC *fonctions et indications*.
+- **JSON Schema validable (draft-07)** : 12 modules obligatoires ; champs absents marqués *non mentionné* / *non applicable* ; la formulation *pas clair* de la source est conservée telle quelle ; tout contenu non original doit avoir une provenance.
+- **Quatre annotations** : *non mentionné* / *non applicable* / *complément en ligne* / *écart réglementaire*, reliées aux références numérotées en fin de document.
 
-> Note : `未提及` / `不适用` / `尚不明确` / `【联网补充】` / `【监管差异】` sont les **valeurs littérales chinoises** requises dans le JSON. Les traductions ne figurent qu'à titre explicatif ; ne les substituez pas aux littéraux, sinon la validation échouera.
-- **Script de validation** : structure plus contrôles sémantiques — identifiants de référence, cohérence des annotations, vérification mot pour mot et des nombres, alerte `尚不明确` (pas clair) pour la MTC.
+- **Script de validation** : structure plus contrôles sémantiques — identifiants de référence, cohérence des annotations, vérification mot pour mot et des nombres, alerte *pas clair* pour la MTC.
 - **Rendu** : Markdown, HTML (sommaire, impression A4, grand caractère), fiche rapide mono-médicament, comparaison multi-médicaments.
 - **Modèle version patient** : template simplifié adapté aux seniors, avec garde-fous de conformité.
 - **Exemple fictif** : parcours complet source → JSON → rendu.
+
+│   ├── multilingual_terms.json).
 
 ---
 
@@ -74,6 +75,7 @@ drug-label-structurizer/
 ├── README*.md                  # six README linguistiques
 ├── references/
 │   ├── json_schema.md          # guide des champs (humain)
+│   ├── multilingual_terms.json  # table de correspondance multilingue
 │   └── structured_drug_label.schema.json
 ├── scripts/
 │   ├── label_common.py
@@ -140,6 +142,10 @@ Codes de sortie de `validate_label.py` : 0 aucune erreur, 1 erreurs à corriger,
 
 ## Journal des modifications
 
+### 0.2.3 (2026-11-27)
+- Ajout d’une table de correspondance multilingue : l’IA convertit toute demande dans la langue choisie en valeurs chinoises internes ; le validateur normalise les alias.
+- README en six langues complètes avec fonctionnalités localisées ; badges SVG locaux individuels remplaçant les liens shields.io (403).
+
 ### 0.2.2 (2026-11-25)
 - La fiche rapide gagne une section « Registre des corrections de la source » ; numéro de version et journal complétés.
 - Ajout de la version patient et de la version grand caractère (19pt, impression 16pt) ; posologie, contre-indications et effets indésirables graves copiés mot pour mot.
@@ -164,3 +170,5 @@ Codes de sortie de `validate_label.py` : 0 aucune erreur, 1 erreurs à corriger,
 ## Licence
 
 MIT License.
+
+> Note : le JSON utilise en interne des valeurs chinoises fixes. Décrivez votre besoin dans la langue de votre choix : l’IA les convertit automatiquement, inutile de saisir du chinois. Voir la [table de correspondance multilingue](references/multilingual_terms.json).

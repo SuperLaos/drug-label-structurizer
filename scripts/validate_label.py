@@ -12,7 +12,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from label_common import ABSENT, SCHEMA_PATH, is_field, load_json, plain, setup_io, walk  # noqa: E402
+from label_common import (ABSENT, SCHEMA_PATH, alias_count, is_field, load_json,  # noqa: E402
+                          plain, setup_io, to_canonical, walk)
 
 # ---------------------------------------------------------------- Schema 校验
 
@@ -223,15 +224,41 @@ def semantic_check(doc, source_text=None):
 
 # ---------------------------------------------------------------- 入口
 
+def normalize_terms(doc):
+    """把任一语言的术语别名归一化为内部中文字面值，返回 (文档, 归一化记录)。
+
+    只归一化「值整体等于某个别名」的字符串，不碰正文句子，避免改写原文摘录。
+    """
+    changes = []
+
+    def conv(x, path="$"):
+        if isinstance(x, str):
+            c = to_canonical(x)
+            if c != x:
+                changes.append(f"{path}: {x!r} → {c!r}")
+            return c
+        if isinstance(x, list):
+            return [conv(i, f"{path}[{n}]") for n, i in enumerate(x)]
+        if isinstance(x, dict):
+            return {k: conv(v, f"{path}.{k}") for k, v in x.items()}
+        return x
+
+    return conv(doc), changes
+
+
 def check_file(path, schema, source_text):
     try:
         doc = load_json(path)
     except Exception as e:  # noqa: BLE001
         return [f"无法读取 JSON：{e}"], [], "—"
+    doc, changes = normalize_terms(doc)
     s_errs, engine = schema_validate(doc, schema)
     if s_errs:
         return s_errs, ["结构校验未通过，已跳过语义检查"], engine
     e, w = semantic_check(doc, source_text)
+    if changes:
+        w = [f"已将 {len(changes)} 处多语言术语归一化为内部字面值（校验按内部值进行）：" + "；".join(changes[:8])
+             + ("；…" if len(changes) > 8 else "")] + w
     return e, w, engine
 
 
@@ -253,6 +280,7 @@ def main():
         errs, warns, engine = check_file(f, schema, source_text)
         failed |= bool(errs)
         lines += [f"## {Path(f).name}", "", f"- 校验引擎：{engine}",
+                  f"- 多语言术语表：{alias_count()} 个别名已加载",
                   f"- 结论：{'❌ 未通过' if errs else '✅ 通过'}（错误 {len(errs)}，提示 {len(warns)}）", ""]
         if errs:
             lines += ["### 错误（必须修正）", ""] + [f"- {x}" for x in errs] + [""]

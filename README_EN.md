@@ -54,15 +54,15 @@ This skill standardizes the process: a unified 12-module skeleton and JSON field
 
 ## Features
 
-- **12-module skeleton**: mapped one-to-one to NMPA chapters, including boxed warning, clinical trials, drug abuse and dependence, approval/revision dates; supports the TCM section 【功能主治】 (main indications).
-- **Validatable JSON Schema (draft-07)**: all 12 modules required; missing fields use `未提及` (not mentioned) / `不适用` (not applicable); original `尚不明确` (unclear) kept verbatim; non-original content requires provenance.
-- **Four annotation tags**: `未提及` (not mentioned) / `不适用` (not applicable) / `【联网补充】` (web supplement) / `【监管差异】` (regulatory difference), linked to numbered references.
-- **Validation script**: structure plus semantic QA — reference IDs, annotation consistency, verbatim/number checks against the source, TCM `尚不明确` (unclear) prompts.
+- **12-module skeleton**: mapped one-to-one to NMPA chapters, including boxed warning, clinical trials, drug abuse and dependence, approval/revision dates; supports the TCM *functions and indications* section.
+- **Validatable JSON Schema (draft-07)**: all 12 modules required; missing fields use *not mentioned* / *not applicable*; original *unclear* wording is kept verbatim; non-original content requires provenance.
+- **Four annotation tags**: *not mentioned* / *not applicable* / *web supplement* / *regulatory difference*, linked to numbered references.
+- **Validation script**: structure plus semantic QA — reference IDs, annotation consistency, verbatim/number checks against the source, TCM *unclear* prompts.
 - **Renderers**: Markdown, HTML (TOC, A4 print, large print), single-drug quick card, multi-drug comparison table.
 - **Patient-version template**: age-friendly plain-language template with compliance guardrails.
 - **Fictional example**: complete source → JSON → rendered output walkthrough.
 
-> Note: `未提及` / `不适用` / `尚不明确` / `【联网补充】` / `【监管差异】` are the **literal Chinese values** required in JSON. Translations are annotations only; do not replace the literals, or validation will fail.
+│   ├── multilingual_terms.json).
 
 ---
 
@@ -74,6 +74,7 @@ drug-label-structurizer/
 ├── README*.md                                # six language READMEs
 ├── references/
 │   ├── json_schema.md                        # field guide (human)
+│   ├── multilingual_terms.json                # multilingual term map (internal ↔ localized)
 │   └── structured_drug_label.schema.json     # JSON Schema (machine)
 ├── scripts/
 │   ├── label_common.py                       # shared helpers
@@ -140,6 +141,10 @@ Exit codes for `validate_label.py`: 0 no errors, 1 errors to fix, 2 argument pro
 
 ## Changelog
 
+### 0.2.3 (2026-11-27)
+- Added a multilingual term map: describe needs in any language and the AI maps them to internal Chinese literals; the validator normalizes localized aliases.
+- Six complete localized READMEs; individual clickable local SVG badges replace external shields.io links (403).
+
 ### 0.2.2 (2026-11-25)
 - Quick card gains the "Source Correction Record" section; version and changelog completed.
 - Added patient version and large-print version (19pt body, 16pt print); dosage, contraindications and serious adverse reactions copied verbatim.
@@ -164,3 +169,5 @@ Exit codes for `validate_label.py`: 0 no errors, 1 errors to fix, 2 argument pro
 ## License
 
 MIT License.
+
+> Note: the JSON uses fixed Chinese literals internally. Describe your needs in any language and the AI maps them automatically — no need to type Chinese. See the [multilingual term map](references/multilingual_terms.json).
